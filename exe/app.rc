@@ -1,0 +1,29 @@
+1 ICON "icon.ico"
+101 RCDATA "../launch.js"
+102 RCDATA "../hook.js"
+103 RCDATA "../keep.js"
+104 RCDATA "../clock.py"
+105 RCDATA "../stop.py"
+1 24 "app.manifest"
+1 VERSIONINFO
+FILEVERSION 0,2,0,0
+PRODUCTVERSION 0,2,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "FileDescription", "RL Career Quick Games"
+      VALUE "ProductName", "RL Career Quick Games"
+      VALUE "CompanyName", "camolot13"
+      VALUE "FileVersion", "0.2.0"
+      VALUE "ProductVersion", "0.2.0 beta"
+      VALUE "OriginalFilename", "RL Career Quick Games.exe"
+      VALUE "Comments", "Unofficial add-on for RL Career Hub. Not affiliated with its makers, Psyonix or Epic Games."
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
