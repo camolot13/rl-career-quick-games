@@ -140,6 +140,7 @@ function hookClock(api, log) {
       const standIn = keeper.interceptClose(exe, args);
       if (standIn) return standIn;
     } catch (e) { log('keep open: ' + e.message); }
+    if (Array.isArray(args) && args.length >= 2 && path.basename(String(args[0])) === 'start_match.py') keeper.useOpenGame(args[1]);
     const child = spawn.apply(this, arguments);
     try {
       if (Array.isArray(args) && /^start_(match|drill)\.py$/.test(path.basename(String(args[0])))) keeper.focusGame();

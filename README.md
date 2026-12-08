@@ -22,8 +22,8 @@ Rocket League doesn't close after every series and training drill any more. It g
 
 This works with every Series Length option, not only Quick 3. It's the newest part, so please report anything odd.
 
-- The game still restarts when the Hub needs to change the event posters in the arenas.
 - It closes when you close the Hub, because it's running without anti-cheat and can't play online.
+- The Hub's event pictures on the arena ad boards are turned off, so you see the game's normal boards. Rocket League only reads those pictures when it starts, so the Hub had to restart it for event matches.
 - If keeping it open doesn't work, the Hub closes it as usual.
 
 ## What you need

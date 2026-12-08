@@ -4,6 +4,10 @@
 // The Hub can already load a match into a game it opened earlier; it just closes
 // the game after every series and drill. This sends the game back to its menu
 // instead. Whenever that does not work, the Hub's own way of closing it is used.
+//
+// The Hub's event pictures on the arena ad boards are turned off: the game only
+// reads them when it starts, so the Hub restarts it for every event match.
+const fs = require('fs');
 const path = require('path');
 const { EventEmitter } = require('events');
 
@@ -18,7 +22,8 @@ getState:()=>state,getMachine:()=>machine,env:()=>rlbotEnv(),
 isRunning:(n)=>isProcessRunning(n),rcon:(c,t)=>rconSend(c,t),lowerCurtain:()=>lowerCurtain(),
 setSession:(v)=>{rlbotSession=v},
 wrapClose:(w)=>{closeGameAfterSeries=w(closeGameAfterSeries)},
-wrapPlay:(w)=>{playMatchRlbot=w(playMatchRlbot)}})}catch(e){try{require(${JSON.stringify(file)}).attachFailed(e)}catch(x){}}
+wrapPlay:(w)=>{playMatchRlbot=w(playMatchRlbot)},
+wrapOpen:(w)=>{openGameInMenu=w(openGameInMenu)}})}catch(e){try{require(${JSON.stringify(file)}).attachFailed(e)}catch(x){}}
 `;
 
 // Started by the Hub while it is the window in front, which is what lets this
@@ -99,6 +104,24 @@ function focusGame() {
 
 // ---- matches ----
 
+// With no arenas to dress, the Hub also clears away any picture left from before.
+function eventBoardsOff(boards) {
+  const prepare = boards.prepareForMatch;
+  if (typeof prepare !== 'function') throw new Error('boards.prepareForMatch is missing');
+  boards.prepareForMatch = (match) => prepare(Object.assign({}, match, { upks: [] }));
+}
+
+// The game is already open, so RLBot must not try to start one.
+function useOpenGame(specFile) {
+  if (!keep.open) return;
+  try {
+    const spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
+    spec.launcher = 'NoLaunch';
+    fs.writeFileSync(specFile, JSON.stringify(spec, null, 1));
+    keep.log('loading the match into the open game');
+  } catch (e) { keep.log('open game: ' + e.message); }
+}
+
 function attachMain(main) {
   keep.main = main;
   main.wrapClose((close) => async function () {
@@ -125,6 +148,8 @@ function attachMain(main) {
   });
   // A new match waits for the last one to finish ending.
   main.wrapPlay((play) => async function (...args) { await keep.busy; return play(...args); });
+  // The Hub only opens the game itself when none is running.
+  main.wrapOpen((open) => function (...args) { keep.open = false; return open(...args); });
   const { app } = require('electron');
   app.on('will-quit', closeOnQuit);
   keep.log('keep open: ready');
@@ -211,7 +236,7 @@ function install(root, log, cp, realSpawn) {
   Module.prototype._compile = function (source, file, ...rest) {
     if (file === mainFile) {
       Module.prototype._compile = compile;
-      for (const name of ['async function closeGameAfterSeries()', 'async function playMatchRlbot(', 'function rlbotEnv(']) {
+      for (const name of ['async function closeGameAfterSeries()', 'async function playMatchRlbot(', 'function rlbotEnv(', 'async function openGameInMenu(']) {
         if (!source.includes(name)) { log('keep open: the Hub changed (' + name + '), left off'); return compile.call(this, source, file, ...rest); }
       }
       source += TAIL(__filename);
@@ -219,6 +244,7 @@ function install(root, log, cp, realSpawn) {
     return compile.call(this, source, file, ...rest);
   };
   attachDrills(require(path.join(root, 'drills.js')));
+  try { eventBoardsOff(require(path.join(root, 'boards'))); } catch (e) { log('event boards: left on (' + e.message + ')'); }
 }
 
-module.exports = { install, attachMain, attachFailed, interceptClose, focusGame, keep, TAIL };
+module.exports = { install, attachMain, attachFailed, interceptClose, focusGame, useOpenGame, keep, TAIL };
