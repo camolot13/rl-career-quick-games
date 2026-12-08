@@ -20,6 +20,13 @@ It covers the Opens, Majors, LCQ, Worlds, the World Cup and the 1v1/2v2 events. 
 
 Rocket League doesn't close after every series and training drill any more. It goes back to its menu, so the next match or drill loads into the game that's already open. The first one each session still takes the normal time.
 
+| | Time to load a match |
+| --- | --- |
+| Rocket League has to open first (the Hub on its own does this for every series) | about 41 seconds |
+| **Rocket League is already open (Quick Games, from the second match on)** | **about 4 seconds** |
+
+Timed from pressing play to the match loading, from the Hub's log for two matches in a row on one PC with the Epic version. Yours will vary.
+
 This works with every Series Length option, not only Quick 3. It's the newest part, so please report anything odd.
 
 - It closes when you close the Hub, because it's running without anti-cheat and can't play online.
