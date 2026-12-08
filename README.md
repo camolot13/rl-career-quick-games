@@ -1,6 +1,6 @@
 # RL Career Quick Games
 
-Shorter games and shorter series for [RL Career Hub](https://github.com/Elekid123/RLCareerHub-releases), the Rocket League career mode by STA & Elekid.
+Shorter games, shorter series and less waiting for [RL Career Hub](https://github.com/Elekid123/RLCareerHub-releases), the Rocket League career mode by STA & Elekid.
 
 It adds one new choice to the **Series Length** list: **Quick 3 · 3-minute games**.
 
@@ -16,11 +16,15 @@ It covers the Opens, Majors, LCQ, Worlds, the World Cup and the 1v1/2v2 events. 
 
 **Beta.** Made for RL Career Hub **0.2.0-beta.37** on Windows. Tested in a real player career on the Epic version of Rocket League. The Steam version has not been tested yet.
 
-## Rocket League stays open (test feature)
+## Rocket League stays open
 
-Rocket League no longer closes after every series and training drill. It goes back to its menu, so the next match or drill loads into the game that's already open. The first one each session still takes the normal time.
+Rocket League doesn't close after every series and training drill any more. It goes back to its menu, so the next match or drill loads into the game that's already open. The first one each session still takes the normal time.
 
-The game still restarts when the Hub needs to change the event posters in the arenas, and it closes when you close the Hub. If keeping it open doesn't work, the Hub closes it as usual.
+This works with every Series Length option, not only Quick 3. It's the newest part, so please report anything odd.
+
+- The game still restarts when the Hub needs to change the event posters in the arenas.
+- It closes when you close the Hub, because it's running without anti-cheat and can't play online.
+- If keeping it open doesn't work, the Hub closes it as usual.
 
 ## Install
 
@@ -54,13 +58,14 @@ Semi-finals are best of 3:
 - The first start copies your saves into a `save-backup` folder next to these files.
 - If you open a Quick 3 save with the normal icon, games are 5 minutes again and new series use the Shortened lengths.
 - Games you simulate still score like 5-minute games, and targets your manager sets aren't lowered.
-- Training drills aren't affected.
+- Training drills keep their own timers.
 
 ## If something goes wrong
 
 - **"RL Career Hub is already open":** close it completely, then start Quick Games again.
 - **"Quick Games could not load":** the Hub probably updated. It still works as normal, without the Quick 3 option.
 - **The match stays at 5:00:** look at `quick-games-clock.log` in this folder and open an issue with what it says.
+- **Rocket League closes after every series, or the next match won't load:** close the Hub and Rocket League, start again, and open an issue with `quick-games.log` from this folder.
 
 ## Remove it
 
