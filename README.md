@@ -1,0 +1,73 @@
+# RL Career Quick Games
+
+Shorter games and shorter series for [RL Career Hub](https://github.com/Elekid123/RLCareerHub-releases), the Rocket League career mode by STA & Elekid.
+
+It adds one new choice to the **Series Length** list: **Quick 3 · 3-minute games**.
+
+![The Edit Save screen with Quick 3, 3-minute games picked under Series Length](screenshots/series-length.png)
+
+| Round | Series | Game length |
+|---|---|---|
+| Groups and early playoff rounds | Best of 1 | 3 minutes |
+| Semi-finals | Best of 3 | 3 minutes |
+| Finals | Best of 5 | 3 minutes |
+
+It covers the Opens, Majors, LCQ, Worlds, the World Cup and the 1v1/2v2 events. The Hub's own options (Quick, Shortened and Authentic) work exactly as before.
+
+**Beta.** Made for RL Career Hub **0.2.0-beta.37** on Windows. Tested in a real player career on the Epic version of Rocket League. The Steam version has not been tested yet.
+
+## Install
+
+You need RL Career Hub and BakkesMod already set up and working.
+
+1. Download the zip: green **Code** button, then **Download ZIP**.
+2. Right-click the zip and choose **Extract All**. Keep the folder somewhere you won't delete it.
+3. Close RL Career Hub if it's open.
+4. Double-click **Start Quick Games.cmd**. Use this every time instead of the normal RL Career Hub icon.
+
+Windows may warn you because it's a new file from the internet. The code is all here if you want to read it first.
+
+## Turn it on
+
+- **New career:** pick **Quick 3** under Series Length.
+- **Career you already have:** main menu, **Load a Save**, **Edit**, set Series Length to **Quick 3**, **Save Changes**. Only series that haven't started will change.
+
+## Screenshots
+
+Early playoff rounds are one game each:
+
+![Open 1 playoff bracket with first-round and quarter-final series decided 1-0](screenshots/bracket.png)
+
+Semi-finals are best of 3:
+
+![Match preview for an Open 1 semi-final that says Best of 3](screenshots/semi-final.png)
+
+## Good to know
+
+- Your RL Career Hub install isn't changed. The option is added in memory each time you start it this way.
+- The first start copies your saves into a `save-backup` folder next to these files.
+- If you open a Quick 3 save with the normal icon, games are 5 minutes again and new series use the Shortened lengths.
+- Games you simulate still score like 5-minute games, and targets your manager sets aren't lowered.
+- Training drills aren't affected.
+
+## If something goes wrong
+
+- **"RL Career Hub is already open":** close it completely, then start Quick Games again.
+- **"Quick Games could not load":** the Hub probably updated. It still works as normal, without the Quick 3 option.
+- **The match stays at 5:00:** look at `quick-games-clock.log` in this folder and open an issue with what it says.
+
+## Remove it
+
+Change your save to another Series Length, then delete this folder.
+
+## How it works
+
+- `launch.js` starts RL Career Hub and loads `hook.js` into it before its own code runs.
+- `hook.js` adds the Series Length option and sets the length of each new series.
+- `clock.py` runs after a match loads, sets the clock to 3:00 through RLBot, checks that it worked, then closes.
+
+## Credits
+
+RL Career Hub is made by STA & Elekid. This is an unofficial add-on and contains none of their code or files. Not affiliated with RL Career Hub, Psyonix or Epic Games.
+
+Made by camolot13 with Claude.

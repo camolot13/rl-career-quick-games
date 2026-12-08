@@ -1,0 +1,3 @@
+save-backup/
+*.log
+__pycache__/
