@@ -20,7 +20,7 @@ It covers the Opens, Majors, LCQ, Worlds, the World Cup and the 1v1/2v2 events. 
 
 You need RL Career Hub and BakkesMod already set up and working.
 
-1. Download the zip: green **Code** button, then **Download ZIP**.
+1. Download **RL-Career-Quick-Games.zip** from the [latest release](https://github.com/camolot13/rl-career-quick-games/releases).
 2. Right-click the zip and choose **Extract All**. Keep the folder somewhere you won't delete it.
 3. Close RL Career Hub if it's open.
 4. Double-click **Start Quick Games.cmd**. Use this every time instead of the normal RL Career Hub icon.
