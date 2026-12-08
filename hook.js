@@ -4,10 +4,12 @@
 //
 // 1. Adds a "Quick 3" entry to the Series Length list:
 //    Bo1 everywhere, Bo3 semi-finals, Bo5 finals.
-// 2. After a career match loads on a Quick 3 save, starts clock.py, which sets
+// 2. Keeps Rocket League open between series and training drills (keep.js).
+// 3. After a career match loads on a Quick 3 save, starts clock.py, which sets
 //    the match clock to 3:00.
 const path = require('path');
 const fs = require('fs');
+const keeper = require('./keep.js');
 
 const ID = 'quick3';
 const OPTION = {
@@ -134,8 +136,13 @@ function hookClock(api, log) {
   const cp = require('child_process');
   const spawn = cp.spawn;
   cp.spawn = function (exe, args, options) {
+    try {
+      const standIn = keeper.interceptClose(exe, args);
+      if (standIn) return standIn;
+    } catch (e) { log('keep open: ' + e.message); }
     const child = spawn.apply(this, arguments);
     try {
+      if (Array.isArray(args) && /^start_(match|drill)\.py$/.test(path.basename(String(args[0])))) keeper.focusGame();
       if (Array.isArray(args) && args.length >= 2 && path.basename(String(args[0])) === 'start_match.py') {
         child.once('exit', (code) => {
           try {
@@ -154,6 +161,7 @@ function hookClock(api, log) {
     } catch (e) { log('spawn hook: ' + e.message); }
     return child;
   };
+  return { cp, spawn };
 }
 
 function backupSaves(app, log) {
@@ -174,7 +182,11 @@ function start(root) {
     const { app } = require('electron');
     try { backupSaves(app, log); } catch (e) { log('save backup failed: ' + e.message); throw e; }
     const api = install(root, log);
-    if (api.matchOption) hookClock(api, log);
+    if (api.matchOption) {
+      const { cp, spawn } = hookClock(api, log);
+      // Separate from the rest: if it cannot load, 3-minute games still work.
+      try { keeper.install(root, log, cp, spawn); } catch (e) { log('keep open: left off (' + e.message + ')'); }
+    }
     return 'ok';
   } catch (e) {
     log('not loaded: ' + (e.stack || e.message));

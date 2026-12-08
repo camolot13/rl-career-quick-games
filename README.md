@@ -16,6 +16,12 @@ It covers the Opens, Majors, LCQ, Worlds, the World Cup and the 1v1/2v2 events. 
 
 **Beta.** Made for RL Career Hub **0.2.0-beta.37** on Windows. Tested in a real player career on the Epic version of Rocket League. The Steam version has not been tested yet.
 
+## Rocket League stays open (test feature)
+
+Rocket League no longer closes after every series and training drill. It goes back to its menu, so the next match or drill loads into the game that's already open. The first one each session still takes the normal time.
+
+The game still restarts when the Hub needs to change the event posters in the arenas, and it closes when you close the Hub. If keeping it open doesn't work, the Hub closes it as usual.
+
 ## Install
 
 You need RL Career Hub and BakkesMod already set up and working.
@@ -64,6 +70,7 @@ Change your save to another Series Length, then delete this folder.
 
 - `launch.js` starts RL Career Hub and loads `hook.js` into it before its own code runs.
 - `hook.js` adds the Series Length option and sets the length of each new series.
+- `keep.js` and `stop.py` end a match without closing Rocket League.
 - `clock.py` runs after a match loads, sets the clock to 3:00 through RLBot, checks that it worked, then closes.
 
 ## Credits
