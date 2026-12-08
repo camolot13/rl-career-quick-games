@@ -14,7 +14,7 @@ It adds one new choice to the **Series Length** list: **Quick 3 · 3-minute game
 
 It covers the Opens, Majors, LCQ, Worlds, the World Cup and the 1v1/2v2 events. The Hub's own options (Quick, Shortened and Authentic) work exactly as before.
 
-**Beta.** Made for RL Career Hub **0.2.0-beta.37** on Windows. Tested in a real player career on the Epic version of Rocket League. The Steam version has not been tested yet.
+**Beta.** Made for RL Career Hub **0.2.0-beta.37** on Windows.
 
 ## Rocket League stays open
 
@@ -26,16 +26,34 @@ This works with every Series Length option, not only Quick 3. It's the newest pa
 - It closes when you close the Hub, because it's running without anti-cheat and can't play online.
 - If keeping it open doesn't work, the Hub closes it as usual.
 
+## What you need
+
+- Windows, 64-bit.
+- [RL Career Hub](https://github.com/Elekid123/RLCareerHub-releases) **0.2.0-beta.37** and BakkesMod, already installed and working. On another Hub version, Quick Games may not load. If it can't, the Hub opens as normal without it and a message tells you.
+
+| | Tested? |
+|---|---|
+| Epic version of Rocket League | Yes |
+| Steam version of Rocket League | Not yet. If you try it, please open an issue and say how it went |
+
 ## Install
 
-You need RL Career Hub and BakkesMod already set up and working.
+1. [Download RL Career Quick Games.exe](https://github.com/camolot13/rl-career-quick-games/raw/main/RL%20Career%20Quick%20Games.exe). Put it anywhere you like, such as your desktop.
+2. Close RL Career Hub and Rocket League.
+3. Double-click the exe. Use it every time instead of the normal RL Career Hub icon.
 
-1. [Download the zip](https://github.com/camolot13/rl-career-quick-games/archive/refs/heads/main.zip) (or use the green **Code** button, then **Download ZIP**).
-2. Right-click the zip and choose **Extract All**. Keep the folder somewhere you won't delete it.
-3. Close RL Career Hub if it's open.
-4. Double-click **Start Quick Games.cmd**. Use this every time instead of the normal RL Career Hub icon.
+**Did you install RL Career Hub in a folder you picked yourself?** Put the exe in that folder, next to `RL Career Hub.exe`. Otherwise it finds the Hub on its own.
 
-Windows may warn you because it's a new file from the internet. The code is all here if you want to read it first.
+### Windows or antivirus warnings
+
+The exe isn't signed, so Windows may say "Windows protected your PC". Click **More info**, then **Run anyway**, if you're happy to run it. Some antivirus programs may block it.
+
+If you'd rather not run an exe, or yours gets blocked, use the script version. It does the same thing:
+
+1. [Download the zip](https://github.com/camolot13/rl-career-quick-games/archive/refs/heads/main.zip), right-click it and choose **Extract All**. Keep the folder somewhere you won't delete it.
+2. Close RL Career Hub, then double-click **Start Quick Games.cmd**. This one only works with the Hub in its normal install folder.
+
+All the code is here if you want to read it or build the exe yourself (`exe/build.sh`).
 
 ## Turn it on
 
@@ -55,7 +73,7 @@ Semi-finals are best of 3:
 ## Good to know
 
 - Your RL Career Hub install isn't changed. The option is added in memory each time you start it this way.
-- The first start copies your saves into a `save-backup` folder next to these files.
+- The first start copies your saves into a `save-backup` folder. The exe keeps it, with its logs, in `%LOCALAPPDATA%\RL Career Quick Games` (press Windows + R and paste that). The script version keeps them next to its own files.
 - If you open a Quick 3 save with the normal icon, games are 5 minutes again and new series use the Shortened lengths.
 - Games you simulate still score like 5-minute games, and targets your manager sets aren't lowered.
 - Training drills keep their own timers.
@@ -64,15 +82,16 @@ Semi-finals are best of 3:
 
 - **"RL Career Hub is already open":** close it completely, then start Quick Games again.
 - **"Quick Games could not load":** the Hub probably updated. It still works as normal, without the Quick 3 option.
-- **The match stays at 5:00:** look at `quick-games-clock.log` in this folder and open an issue with what it says.
-- **Rocket League closes after every series, or the next match won't load:** close the Hub and Rocket League, start again, and open an issue with `quick-games.log` from this folder.
+- **The match stays at 5:00:** look at `quick-games-clock.log` (in the same place as `save-backup`) and open an issue with what it says.
+- **Rocket League closes after every series, or the next match won't load:** close the Hub and Rocket League, start again, and open an issue with `quick-games.log` from the same place.
 
 ## Remove it
 
-Change your save to another Series Length, then delete this folder.
+Change your save to another Series Length, then delete the exe and the `%LOCALAPPDATA%\RL Career Quick Games` folder. If you used the script version, delete its folder.
 
 ## How it works
 
+- The exe holds the scripts below, saves them to your app data folder and runs `launch.js`.
 - `launch.js` starts RL Career Hub and loads `hook.js` into it before its own code runs.
 - `hook.js` adds the Series Length option and sets the length of each new series.
 - `keep.js` and `stop.py` end a match without closing Rocket League.
